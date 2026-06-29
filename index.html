@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedSea STEM - Aerospace Phase 1 Celebration</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a via-slate-900 to #0f172a);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* SCROLLBAR STYLING */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #06b6d4, #3b82f6, #a855f7);
+            border-radius: 10px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: -160px;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.15), transparent);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 80px;
+            right: -160px;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15), transparent);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite 1s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.1); opacity: 0.25; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(6, 182, 212, 0.2);
+            border: 2px solid rgba(6, 182, 212, 0.7);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #a5f3fc;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #67e8f9, #60a5fa, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            line-height: 1.2;
+            text-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+
+        .highlight {
+            font-weight: 600;
+            background: linear-gradient(135deg, #67e8f9, #60a5fa, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6, #a855f7);
+            color: white;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.6);
+        }
+
+        .btn-secondary {
+            border: 2px solid #f97316;
+            color: #fed7aa;
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(249, 115, 22, 0.2);
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #06b6d4, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* TIMELINE SECTION */
+        .timeline {
+            padding: 60px 20px;
+            background: linear-gradient(180deg, white 0%, #f0f9ff 50%, #ecf0f1 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #1e40af, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .week-card {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .week-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .week-1 { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+        .week-2 { background: linear-gradient(135deg, #06b6d4, #14b8a6); }
+        .week-3 { background: linear-gradient(135deg, #14b8a6, #10b981); }
+        .week-4 { background: linear-gradient(135deg, #10b981, #60a5fa); }
+        .week-5 { background: linear-gradient(135deg, #60a5fa, #a855f7); }
+
+        .week-card:hover .week-icon {
+            transform: scale(1.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .week-details {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .week-card:hover .week-details {
+            border-color: #a855f7;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-10px);
+        }
+
+        .week-num {
+            font-size: 11px;
+            color: #94a3b8;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .week-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .week-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 30px auto 0;
+        }
+
+        .stat-card {
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card-1 { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+        .stat-card-2 { background: linear-gradient(135deg, #a855f7, #ec4899); }
+        .stat-card-3 { background: linear-gradient(135deg, #f97316, #ef4444); }
+
+        .stat-card-number {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .stat-card-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* WEEK 5 CONTENT SECTION */
+        .week5-section {
+            padding: 60px 20px;
+            background: linear-gradient(180deg, #f0f9ff, #ecf0f1, #f3e8ff);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            color: #475569;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            border-color: #3b82f6;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: #06b6d4;
+        }
+
+        .card-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .gradient-red { background: linear-gradient(135deg, #ef4444, #ec4899); }
+        .gradient-orange { background: linear-gradient(135deg, #f97316, #eab308); }
+        .gradient-yellow { background: linear-gradient(135deg, #eab308, #84cc16); }
+        .gradient-green { background: linear-gradient(135deg, #84cc16, #14b8a6); }
+        .gradient-cyan { background: linear-gradient(135deg, #14b8a6, #06b6d4); }
+        .gradient-blue { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+        .gradient-purple { background: linear-gradient(135deg, #3b82f6, #a855f7); }
+        .gradient-pink { background: linear-gradient(135deg, #a855f7, #ec4899); }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .research-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 249, 255, 0.9));
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+
+        .research-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+
+        .research-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .research-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .research-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .research-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .research-details.show {
+            display: block;
+        }
+
+        .detail-item {
+            font-size: 0.85rem;
+            color: #16a34a;
+            margin: 5px 0;
+            font-weight: 600;
+        }
+
+        /* RECOGNITION SECTION */
+        .recognition {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #b91c1c, #7c2d12, #581c87);
+            color: white;
+            text-align: center;
+        }
+
+        .recognition h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fcd34d, #ef5350, #f8c5a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .recognition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto 30px;
+        }
+
+        .recognition-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .recognition-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .recognition-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .recognition-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .recognition-desc {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 165, 0, 0.5);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .quote-desc {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #7c2d12, #581c87, #1e3a8a);
+            border: 4px solid #f97316;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            color: white;
+            position: relative;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #fed7aa;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .close-btn:hover {
+            color: white;
+        }
+
+        .modal-icon {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .modal h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fca5a5, #fb7185, #fcd34d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .modal-subtitle {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fed7aa;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .phase-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .phase-item:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: scale(1.05);
+        }
+
+        .phase-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .phase-name {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .phase-desc {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .info-box {
+            background: rgba(249, 115, 22, 0.2);
+            border: 2px solid #f97316;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .info-box p {
+            font-weight: 600;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #dc2626, #991b1b, #ec4899);
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 40px 20px;
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            color: white;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #06b6d4, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            color: #06b6d4;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto 25px;
+        }
+
+        .footer-item {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .footer-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-item-title {
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .footer-item-text {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .footer-message {
+            background: rgba(249, 165, 0, 0.1);
+            border: 1px solid rgba(249, 165, 0, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .footer-message p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .footer-closing {
+            color: #06b6d4;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .footer-bottom {
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .weeks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recognition-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 20px 10px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .weeks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .week-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+
+            .recognition-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* UTILITY */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="badge">🎯 PHASE 1 COMPLETE 🎯</div>
+        
+        <h1>You've Earned Your Wings ✈️</h1>
+        
+        <p>
+            <span class="highlight">Five weeks</span> of aerospace mastery. <span class="highlight">Timely deliverables</span>. <span class="highlight">Professional engineering work</span>.
+            <br>
+            Now let's power up <span class="highlight">Phase 2.</span>
+        </p>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="document.getElementById('timeline').scrollIntoView({behavior: 'smooth'})">
+                📊 See Your Journey
+            </button>
+            <button class="btn-secondary" onclick="openModal()">
+                ⚡ Preview Phase 2
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Weeks Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Research Topics</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Paper Sections</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bounce" style="position: absolute; bottom: 30px; font-size: 2rem;">↓</div>
+</section>
+
+<!-- TIMELINE SECTION -->
+<section id="timeline" class="timeline">
+    <div class="container">
+        <h2 class="section-title">Your 5-Week Journey</h2>
+        <p class="section-subtitle">From fundamentals to engineering analysis. From learning to professional practice.</p>
+
+        <div class="weeks-grid">
+            <div class="week-card">
+                <div class="week-icon week-1">📚</div>
+                <div class="week-details">
+                    <div class="week-num">⏱️ WEEK 1</div>
+                    <div class="week-title">Foundations</div>
+                    <div class="week-desc">Aerospace fundamentals & principles</div>
+                </div>
+            </div>
+
+            <div class="week-card">
+                <div class="week-icon week-2">✈️</div>
+                <div class="week-details">
+                    <div class="week-num">⏱️ WEEK 2</div>
+                    <div class="week-title">Flight Physics</div>
+                    <div class="week-desc">Forces, aerodynamics & lift</div>
+                </div>
+            </div>
+
+            <div class="week-card">
+                <div class="week-icon week-3">🔥</div>
+                <div class="week-details">
+                    <div class="week-num">⏱️ WEEK 3</div>
+                    <div class="week-title">Propulsion</div>
+                    <div class="week-desc">Engines & thrust systems</div>
+                </div>
+            </div>
+
+            <div class="week-card">
+                <div class="week-icon week-4">🎯</div>
+                <div class="week-details">
+                    <div class="week-num">⏱️ WEEK 4</div>
+                    <div class="week-title">Design & Systems</div>
+                    <div class="week-desc">Aircraft design principles</div>
+                </div>
+            </div>
+
+            <div class="week-card">
+                <div class="week-icon week-5">🧪</div>
+                <div class="week-details">
+                    <div class="week-num">⏱️ WEEK 5</div>
+                    <div class="week-title">Research & Analysis</div>
+                    <div class="week-desc">Your engineering projects</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card stat-card-1">
+                <div class="stat-card-number">5</div>
+                <div class="stat-card-label">Weeks of Aerospace</div>
+                <div style="font-size: 0.85rem; opacity: 0.9; margin-top: 5px;">Foundations to Analysis</div>
+            </div>
+            <div class="stat-card stat-card-2">
+                <div class="stat-card-number">6</div>
+                <div class="stat-card-label">Research Categories</div>
+                <div style="font-size: 0.85rem; opacity: 0.9; margin-top: 5px;">Choose your path</div>
+            </div>
+            <div class="stat-card stat-card-3">
+                <div class="stat-card-number">📈</div>
+                <div class="stat-card-label">Your Potential</div>
+                <div style="font-size: 0.85rem; opacity: 0.9; margin-top: 5px;">Unlimited growth</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WEEK 5 CONTENT SECTION -->
+<section class="week5-section">
+    <div class="container">
+        <h2 class="section-title">Week 5: Your Final Mission</h2>
+        <p class="section-subtitle">Complete Research Project Requirements</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this, 'structure')">📋 Structure</button>
+            <button class="tab-btn" onclick="switchTab(this, 'research')">🔬 Research</button>
+            <button class="tab-btn" onclick="switchTab(this, 'criteria')">⭐ Criteria</button>
+            <button class="tab-btn" onclick="switchTab(this, 'workflow')">🔄 Workflow</button>
+            <button class="tab-btn" onclick="switchTab(this, 'deliverables')">📦 Deliverables</button>
+        </div>
+
+        <!-- STRUCTURE TAB -->
+        <div id="structure" class="tab-content active">
+            <h3 style="text-align: center; color: #1e293b; margin-bottom: 30px; font-size: 1.5rem;">Required Paper Structure</h3>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-number gradient-red">1</div>
+                    <div class="card-title">Title</div>
+                    <div class="card-desc">Clear, descriptive project title</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-number gradient-orange">2</div>
+                    <div class="card-title">Research Question</div>
+                    <div class="card-desc">The core question your project answers</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-number gradient-yellow">3</div>
+                    <div class="card-title">Introduction</div>
+                    <div class="card-desc">Context and significance of your topic</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-number gradient-green">4</div>
+                    <div class="card-title">Engineering Background</div>
+                    <div class="card-desc">Technical principles and relevant theory</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-number gradient-cyan">5</div>
+                    <div class="card-title">Analysis</div>
+                    <div class="card-desc">Your investigation, data, and findings</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-number gradient-blue">6</div>
+                    <div class="card-title">Evidence / Sources</div>
+                    <div class="card-desc">Citations and supporting materials</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-number gradient-purple">7</div>
+                    <div class="card-title">Conclusion</div>
+                    <div class="card-desc">Summary of findings and implications</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-number gradient-pink">8</div>
+                    <div class="card-title">References</div>
+                    <div class="card-desc">Complete bibliography in proper format</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESEARCH TAB -->
+        <div id="research" class="tab-content">
+            <h3 style="text-align: center; color: #1e293b; margin-bottom: 30px; font-size: 1.5rem;">Choose Your Research Category</h3>
+            <div class="content-grid">
+                <div class="research-card" onclick="toggleResearchDetails(this)">
+                    <div class="research-icon">✈️</div>
+                    <div class="research-title">Aircraft Analysis</div>
+                    <div class="research-desc">Deep dive into specific aircraft performance</div>
+                    <div class="research-details">
+                        <div class="detail-item">✓ Deep technical analysis</div>
+                        <div class="detail-item">✓ Evidence-based reasoning</div>
+                        <div class="detail-item">✓ Professional presentation</div>
+                        <div class="detail-item">✓ Engineering perspective</div>
+                    </div>
+                </div>
+
+                <div class="research-card" onclick="toggleResearchDetails(this)">
+                    <div class="research-icon">💨</div>
+                    <div class="research-title">Aerodynamics</div>
+                    <div class="research-desc">Airflow, drag, and lift optimization</div>
+                    <div class="research-details">
+                        <div class="detail-item">✓ Deep technical analysis</div>
+                        <div class="detail-item">✓ Evidence-based reasoning</div>
+                        <div class="detail-item">✓ Professional presentation</div>
+                        <div class="detail-item">✓ Engineering perspective</div>
+                    </div>
+                </div>
+
+                <div class="research-card" onclick="toggleResearchDetails(this)">
+                    <div class="research-icon">⚡</div>
+                    <div class="research-title">Propulsion Systems</div>
+                    <div class="research-desc">Engine technology and combustion</div>
+                    <div class="research-details">
+                        <div class="detail-item">✓ Deep technical analysis</div>
+                        <div class="detail-item">✓ Evidence-based reasoning</div>
+                        <div class="detail-item">✓ Professional presentation</div>
+                        <div class="detail-item">✓ Engineering perspective</div>
+                    </div>
+                </div>
+
+                <div class="research-card" onclick="toggleResearchDetails(this)">
+                    <div class="research-icon">🚀</div>
+                    <div class="research-title">Space Systems</div>
+                    <div class="research-desc">Orbital mechanics and spacecraft</div>
+                    <div class="research-details">
+                        <div class="detail-item">✓ Deep technical analysis</div>
+                        <div class="detail-item">✓ Evidence-based reasoning</div>
+                        <div class="detail-item">✓ Professional presentation</div>
+                        <div class="detail-item">✓ Engineering perspective</div>
+                    </div>
+                </div>
+
+                <div class="research-card" onclick="toggleResearchDetails(this)">
+                    <div class="research-icon">💡</div>
+                    <div class="research-title">Concept Design</div>
+                    <div class="research-desc">Innovative future aircraft concepts</div>
+                    <div class="research-details">
+                        <div class="detail-item">✓ Deep technical analysis</div>
+                        <div class="detail-item">✓ Evidence-based reasoning</div>
+                        <div class="detail-item">✓ Professional presentation</div>
+                        <div class="detail-item">✓ Engineering perspective</div>
+                    </div>
+                </div>
+
+                <div class="research-card" onclick="toggleResearchDetails(this)">
+                    <div class="research-icon">📖</div>
+                    <div class="research-title">Aerospace History</div>
+                    <div class="research-desc">Engineering evolution through time</div>
+                    <div class="research-details">
+                        <div class="detail-item">✓ Deep technical analysis</div>
+                        <div class="detail-item">✓ Evidence-based reasoning</div>
+                        <div class="detail-item">✓ Professional presentation</div>
+                        <div class="detail-item">✓ Engineering perspective</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRITERIA TAB -->
+        <div id="criteria" class="tab-content">
+            <h3 style="text-align: center; color: #1e293b; margin-bottom: 30px; font-size: 1.5rem;">How Your Project Will Be Evaluated</h3>
+            <div class="content-grid">
+                <div style="background: #dbeafe; border: 2px solid #3b82f6; border-radius: 10px; padding: 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🧠</div>
+                    <div style="font-weight: bold; color: #1e40af; margin-bottom: 8px;">Technical Understanding</div>
+                    <div style="color: #1e40af; font-size: 0.9rem;">Show you understand aerospace concepts deeply</div>
+                </div>
+                <div style="background: #cffafe; border: 2px solid #06b6d4; border-radius: 10px; padding: 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🔬</div>
+                    <div style="font-weight: bold; color: #0369a1; margin-bottom: 8px;">Engineering Reasoning</div>
+                    <div style="color: #0369a1; font-size: 0.9rem;">Apply engineering logic to your analysis</div>
+                </div>
+                <div style="background: #e9d5ff; border: 2px solid #a855f7; border-radius: 10px; padding: 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📊</div>
+                    <div style="font-weight: bold; color: #6b21a8; margin-bottom: 8px;">Depth of Analysis</div>
+                    <div style="color: #6b21a8; font-size: 0.9rem;">Go beyond surface-level investigation</div>
+                </div>
+                <div style="background: #fed7aa; border: 2px solid #f97316; border-radius: 10px; padding: 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">✍️</div>
+                    <div style="font-weight: bold; color: #92400e; margin-bottom: 8px;">Communication Quality</div>
+                    <div style="color: #92400e; font-size: 0.9rem;">Write clearly and professionally</div>
+                </div>
+                <div style="background: #dcfce7; border: 2px solid #10b981; border-radius: 10px; padding: 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">💡</div>
+                    <div style="font-weight: bold; color: #065f46; margin-bottom: 8px;">Creativity</div>
+                    <div style="color: #065f46; font-size: 0.9rem;">Show innovative thinking</div>
+                </div>
+                <div style="background: #fef3c7; border: 2px solid #eab308; border-radius: 10px; padding: 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📚</div>
+                    <div style="font-weight: bold; color: #713f12; margin-bottom: 8px;">Use of Evidence</div>
+                    <div style="color: #713f12; font-size: 0.9rem;">Back up claims with proper sources</div>
+                </div>
+                <div style="background: #fee2e2; border: 2px solid #ef4444; border-radius: 10px; padding: 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📋</div>
+                    <div style="font-weight: bold; color: #7f1d1d; margin-bottom: 8px;">Organization</div>
+                    <div style="color: #7f1d1d; font-size: 0.9rem;">Structure your work logically</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKFLOW TAB -->
+        <div id="workflow" class="tab-content">
+            <h3 style="text-align: center; color: #1e293b; margin-bottom: 40px; font-size: 1.5rem;">Recommended 6-Step Workflow</h3>
+            <div class="content-grid">
+                <div style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; margin: 0 auto 15px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);">1</div>
+                    <div style="font-weight: bold; color: #1e293b; margin-bottom: 8px;">Choose Your Topic</div>
+                    <div style="color: #64748b; font-size: 0.85rem;">Select ONE research category that excites you</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; margin: 0 auto 15px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);">2</div>
+                    <div style="font-weight: bold; color: #1e293b; margin-bottom: 8px;">Define Your Question</div>
+                    <div style="color: #64748b; font-size: 0.85rem;">What specific problem will you investigate?</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; margin: 0 auto 15px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);">3</div>
+                    <div style="font-weight: bold; color: #1e293b; margin-bottom: 8px;">Collect Resources</div>
+                    <div style="color: #64748b; font-size: 0.85rem;">Research, gather data, and find evidence</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; margin: 0 auto 15px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);">4</div>
+                    <div style="font-weight: bold; color: #1e293b; margin-bottom: 8px;">Build Your Analysis</div>
+                    <div style="color: #64748b; font-size: 0.85rem;">Analyze your findings with engineering thinking</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; margin: 0 auto 15px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);">5</div>
+                    <div style="font-weight: bold; color: #1e293b; margin-bottom: 8px;">Write & Revise</div>
+                    <div style="color: #64748b; font-size: 0.85rem;">Craft your paper with professional quality</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; margin: 0 auto 15px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);">6</div>
+                    <div style="font-weight: bold; color: #1e293b; margin-bottom: 8px;">Submit Professionally</div>
+                    <div style="color: #64748b; font-size: 0.85rem;">Deliver polished, complete deliverables</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DELIVERABLES TAB -->
+        <div id="deliverables" class="tab-content">
+            <h3 style="text-align: center; color: #1e293b; margin-bottom: 30px; font-size: 1.5rem;">What You Must Submit</h3>
+            <div class="content-grid">
+                <div style="background: linear-gradient(135deg, #f3e8ff, #fce7f3); border: 2px solid #c084fc; border-radius: 10px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">📄</div>
+                    <div style="font-weight: bold; color: #6b21a8; margin-bottom: 8px; font-size: 1rem;">Research Paper (PDF)</div>
+                    <div style="color: #7c3aed; font-size: 0.85rem;">Main document with full analysis</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #f3e8ff, #fce7f3); border: 2px solid #c084fc; border-radius: 10px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">📚</div>
+                    <div style="font-weight: bold; color: #6b21a8; margin-bottom: 8px; font-size: 1rem;">References List</div>
+                    <div style="color: #7c3aed; font-size: 0.85rem;">Complete bibliography properly formatted</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #f3e8ff, #fce7f3); border: 2px solid #c084fc; border-radius: 10px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">👥</div>
+                    <div style="font-weight: bold; color: #6b21a8; margin-bottom: 8px; font-size: 1rem;">Team Information</div>
+                    <div style="color: #7c3aed; font-size: 0.85rem;">Names and contributions of team members</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #f3e8ff, #fce7f3); border: 2px solid #c084fc; border-radius: 10px; padding: 25px; text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">🎬</div>
+                    <div style="font-weight: bold; color: #6b21a8; margin-bottom: 8px; font-size: 1rem;">Optional Slides</div>
+                    <div style="color: #7c3aed; font-size: 0.85rem;">Visual summary of your research</div>
+                </div>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(251, 146, 60, 0.1), rgba(245, 158, 11, 0.1)); border: 2px solid #f97316; border-radius: 10px; padding: 25px; text-align: center; margin-top: 25px;">
+                <p style="font-weight: bold; color: #92400e; margin-bottom: 8px;">📌 Important</p>
+                <p style="color: #b45309; font-size: 0.95rem;">Submit your Research Paper as PDF. Include References List with proper citations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RECOGNITION SECTION -->
+<section class="recognition">
+    <div class="container">
+        <h2>Your Work Will Be Recognized</h2>
+
+        <div class="recognition-grid">
+            <div class="recognition-card">
+                <div class="recognition-icon">🏆</div>
+                <div class="recognition-title">Rankings</div>
+                <div class="recognition-desc">Competitive evaluation</div>
+            </div>
+            <div class="recognition-card">
+                <div class="recognition-icon">⭐</div>
+                <div class="recognition-title">Honors</div>
+                <div class="recognition-desc">Excellence recognition</div>
+            </div>
+            <div class="recognition-card">
+                <div class="recognition-icon">🔬</div>
+                <div class="recognition-title">Research Recognition</div>
+                <div class="recognition-desc">Academic distinction</div>
+            </div>
+            <div class="recognition-card">
+                <div class="recognition-icon">🎖️</div>
+                <div class="recognition-title">Distinction Awards</div>
+                <div class="recognition-desc">Special achievements</div>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <div class="quote-text">"Engineering is not memorizing equations."</div>
+            <div class="quote-desc">
+                Engineering is asking difficult questions and building evidence-based answers.
+                <br><br>
+                <strong>Think deeper. Analyze harder. Build better.</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL -->
+<div id="phase2Modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+
+        <div class="modal-icon">⚡</div>
+
+        <h2>PHASE 2 INCOMING</h2>
+        <div class="modal-subtitle">ELECTRICAL ENGINEERING</div>
+
+        <div class="modal-text">
+            🚀 You've mastered the aerospace fundamentals.
+        </div>
+        <div class="modal-text">
+            ⚡ Now it's time to power up with electrical engineering.
+        </div>
+        <div class="modal-text">
+            <strong style="color: #fcd34d;">Phase 2 will take you from analyzing flight to building circuits, designing power systems, and creating innovative electrical solutions.</strong>
+        </div>
+
+        <div class="info-box">
+            <p>Your disciplined approach and professional work in Phase 1 prepared you for this challenge.</p>
+        </div>
+
+        <div class="phase-grid">
+            <div class="phase-item">
+                <div class="phase-emoji">🔌</div>
+                <div class="phase-name">Circuit Design</div>
+                <div class="phase-desc">Build & analyze</div>
+            </div>
+            <div class="phase-item">
+                <div class="phase-emoji">⚙️</div>
+                <div class="phase-name">Systems & Control</div>
+                <div class="phase-desc">Power & efficiency</div>
+            </div>
+            <div class="phase-item">
+                <div class="phase-emoji">🧬</div>
+                <div class="phase-name">Microcontrollers</div>
+                <div class="phase-desc">Smart automation</div>
+            </div>
+        </div>
+
+        <button class="modal-btn" onclick="closeModal()">⚡ Ready for the Challenge</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-brand">🌊 RedSea STEM School 🌊</div>
+    <div class="footer-subtitle">Engineering Excellence Hub</div>
+
+    <div class="footer-grid">
+        <div class="footer-item">
+            <div class="footer-icon">🚀</div>
+            <div class="footer-item-title">Phase 1</div>
+            <div class="footer-item-text">Aerospace Engineering</div>
+        </div>
+        <div class="footer-item">
+            <div class="footer-icon">⚡</div>
+            <div class="footer-item-title">Phase 2</div>
+            <div class="footer-item-text">Electrical Engineering</div>
+        </div>
+        <div class="footer-item">
+            <div class="footer-icon">🔬</div>
+            <div class="footer-item-title">Week 5</div>
+            <div class="footer-item-text">Research & Analysis</div>
+        </div>
+    </div>
+
+    <div class="footer-message">
+        <p>Your timely delivery and professional work ethic has been recognized.</p>
+        <p>You've demonstrated what engineering is truly about: disciplined thinking, evidence-based analysis, and technical excellence.</p>
+    </div>
+
+    <div class="footer-closing">
+        Welcome to Phase 2 ⚡
+    </div>
+    <div style="color: #64748b; font-size: 0.8rem; margin-top: 20px;">
+        Engineering Hub | Aerospace Phase I Complete | Week 5: Research, Analysis, Communication
+    </div>
+</footer>
+
+<script>
+    // TAB SWITCHING
+    function switchTab(button, tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add('active');
+        button.classList.add('active');
+    }
+
+    // RESEARCH DETAILS TOGGLE
+    function toggleResearchDetails(card) {
+        const details = card.querySelector('.research-details');
+        details.classList.toggle('show');
+    }
+
+    // MODAL FUNCTIONS
+    function openModal() {
+        document.getElementById('phase2Modal').classList.add('show');
+    }
+
+    function closeModal(event) {
+        if (event && event.target.id !== 'phase2Modal') return;
+        document.getElementById('phase2Modal').classList.remove('show');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('phase2Modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Keyboard shortcut to close modal
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // ADD SCROLL ANIMATION
+    window.addEventListener('load', function() {
+        const elements = document.querySelectorAll('.week-card, .content-card, .research-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        elements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    });
+</script>
+
+</body>
+</html>
